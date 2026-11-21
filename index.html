@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Systems | UI Isolation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span>Pulse<span class="accent">Core</span></span>
+      </div>
+
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="#overview">▦ Dashboard</a>
+      <a class="nav" href="#modules">◉ Modules</a>
+      <a class="nav" href="#logs">▤ Activity Logs</a>
+
+      <div class="sidebar-bottom">
+        <div class="connection">
+          <span class="live-dot"></span>
+          System Connected
+        </div>
+        <small>Version 1.0.0</small>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SYSTEM CONTROL CENTER</p>
+          <h1>Real-Time Dashboard</h1>
+          <p class="subtitle">Monitor system performance and isolated modules.</p>
+        </div>
+
+        <div class="top-actions">
+          <div class="clock" id="clock">00:00:00</div>
+          <span class="status-badge" id="systemStatus">
+            ● SYSTEM ONLINE
+          </span>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <div>
+          <span class="live-dot"></span>
+          <span id="runStatus">Monitoring active</span>
+        </div>
+
+        <div class="controls">
+          <button id="pauseBtn" class="btn secondary">Ⅱ Pause</button>
+          <button id="startBtn" class="btn primary">▶ Start</button>
+          <button id="resetBtn" class="btn secondary">↻ Reset</button>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <div class="card-heading">
+            <span>CPU Usage</span>
+            <span class="card-icon">⌘</span>
+          </div>
+          <h2 id="cpuValue">32%</h2>
+          <div class="progress">
+            <div id="cpuBar" class="progress-fill blue" style="width:32%"></div>
+          </div>
+          <small>Processor utilization</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="card-heading">
+            <span>Memory Usage</span>
+            <span class="card-icon">▤</span>
+          </div>
+          <h2 id="memoryValue">48%</h2>
+          <div class="progress">
+            <div id="memoryBar" class="progress-fill purple" style="width:48%"></div>
+          </div>
+          <small>RAM utilization</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="card-heading">
+            <span>Network Speed</span>
+            <span class="card-icon">⇅</span>
+          </div>
+          <h2><span id="networkValue">24.5</span> <small>Mbps</small></h2>
+          <div class="network-info">Live network monitoring</div>
+          <small>Incoming traffic</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="card-heading">
+            <span>Active Modules</span>
+            <span class="card-icon">◉</span>
+          </div>
+          <h2 id="activeModules">4/4</h2>
+          <div class="network-info">Independent modules</div>
+          <small>Operational status</small>
+        </article>
+
+      </section>
+
+      <section class="section" id="modules">
+        <div class="section-heading">
+          <div>
+            <h2>Isolated System Modules</h2>
+            <p>Each module operates independently.</p>
+          </div>
+          <span class="tag">ISOLATION ENABLED</span>
+        </div>
+
+        <div class="modules-grid">
+
+          <article class="module-card" id="module-cpu">
+            <div class="module-top">
+              <span class="module-icon">⌘</span>
+              <span class="module-status online">ONLINE</span>
+            </div>
+            <h3>CPU Monitor</h3>
+            <p>Processor monitoring service</p>
+            <div class="module-value" id="moduleCpu">32%</div>
+            <div class="module-actions">
+              <button onclick="simulateError('cpu')">Simulate Error</button>
+              <button onclick="recoverModule('cpu')">Recover</button>
+            </div>
+          </article>
+
+          <article class="module-card" id="module-memory">
+            <div class="module-top">
+              <span class="module-icon">▤</span>
+              <span class="module-status online">ONLINE</span>
+            </div>
+            <h3>Memory Monitor</h3>
+            <p>RAM monitoring service</p>
+            <div class="module-value" id="moduleMemory">48%</div>
+            <div class="module-actions">
+              <button onclick="simulateError('memory')">Simulate Error</button>
+              <button onclick="recoverModule('memory')">Recover</button>
+            </div>
+          </article>
+
+          <article class="module-card" id="module-network">
+            <div class="module-top">
+              <span class="module-icon">⇅</span>
+              <span class="module-status online">ONLINE</span>
+            </div>
+            <h3>Network Monitor</h3>
+            <p>Network traffic monitoring</p>
+            <div class="module-value" id="moduleNetwork">24.5 Mbps</div>
+            <div class="module-actions">
+              <button onclick="simulateError('network')">Simulate Error</button>
+              <button onclick="recoverModule('network')">Recover</button>
+            </div>
+          </article>
+
+          <article class="module-card" id="module-security">
+            <div class="module-top">
+              <span class="module-icon">⬡</span>
+              <span class="module-status online">ONLINE</span>
+            </div>
+            <h3>Security Monitor</h3>
+            <p>Security status monitoring</p>
+            <div class="module-value">Protected</div>
+            <div class="module-actions">
+              <button onclick="simulateError('security')">Simulate Error</button>
+              <button onclick="recoverModule('security')">Recover</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="section" id="logs">
+        <div class="section-heading">
+          <div>
+            <h2>Activity Logs</h2>
+            <p>Live system events and notifications.</p>
+          </div>
+          <button class="btn secondary" id="clearLogs">Clear Logs</button>
+        </div>
+
+        <div class="logs-panel">
+          <div class="log-header">
+            <span>EVENT</span>
+            <span>TIME</span>
+            <span>TYPE</span>
+          </div>
+          <div id="logList">
+            <div class="empty-log">Waiting for system events...</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Real-Time Systems & UI Isolation | Built with HTML, CSS & JavaScript
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
